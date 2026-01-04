@@ -1,0 +1,48 @@
+Beam forming 去噪程序
+处理流程：
+1程序编译及运行： 
+Linux系统 + GCC4.9及以上版本；
+2程序编译及运行
+填好参数卡文件001.par；
+在模块所在目录下打开终端；
+终端输入 bash 001.run.sh 编译并运行程序；
+得到输出的数据处理结果：./result/data.XXX；
+3参数卡文件：001.par 格式说明
+= "exit=;" 是退出标识符；
+= 输入格式为：“参数名=参数值;”
+= 参数名是固定的；
+= 参数逐行输入，不能包含空格；
+= 在第一个单词前输入“=”将跳过该行；
+= 参数输入行的顺序可以互换；
+= 可以删除无用的参数行；
+4参数含义说明
+==输入的待处理信号：
+fileCSorig=./data/XXXXX;
+==时间采样点数：
+nt=3000;
+==空间横向道数：
+nxCommShot=100;
+==程序使用的线程：
+ncpu=5;
+==数据道数空间采样间隔：
+dx=10.0;
+dz=10.0;
+==信号时间采样间隔：
+dt=0.002;
+==信号的最大频率：
+fmax=200.0;
+==退出标识符表示参数读取结束：
+exit=;
+5执行文件：001.run.sh说明
+==参数卡：
+filePar="./001.par"
+==主程序：
+code="./001.beamforming.denoise.cpp"
+==可执行文件：
+proc="./001.out"
+==编译命令：
+rm -f $proc
+c++ -O3 $code -o $proc -lpthread -fopenmp -lblas –llapack
+==运行命令：
+time $proc $filePar 
+6其他参数：见001.beamforming.denoise.cpp内按实际处理要求填写

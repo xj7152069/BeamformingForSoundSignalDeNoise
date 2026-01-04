@@ -1,0 +1,28 @@
+== Par List ==
+========================================================
+fileRootPath=null;
+== 
+fileCSorig=./data/data2d.field.local.nt3000.nx100.bin;
+== 
+nt=3000;
+nxCommShot=100;
+ncpu=8;
+dx=10.0;
+dz=10.0;
+dt=0.002;
+fmax=200;
+fmin=0.1;
+========================================================
+exit=;
+
+
+= "exit=;" Is an exit identifier;
+= The input format is: "ParName=ParValue;"
+= The Parameter-Name is fixed;
+= Parameter input line by line, CanNot contain Spaces;
+= Writing the '=' at the first word will skip this line;
+= The order of parameter input line can be swapped;
+= Unuseful Parameter-lines can be deleted;
+========================================================
+
+
